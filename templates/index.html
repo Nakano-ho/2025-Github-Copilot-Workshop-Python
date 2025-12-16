@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}ポモドーロタイマー{% endblock %}
+{% block content %}
+<main class="container">
+  <h1>ポモドーロタイマー</h1>
+
+  <div class="timer-display" role="timer" aria-live="polite" aria-atomic="true">
+    <div class="mode-indicator">
+      <span id="current-mode">集中</span>
+    </div>
+    <div class="time" id="timer-display">25:00</div>
+    <div class="next-mode">
+      次: <span id="next-mode">短い休憩</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-start" class="btn btn-primary" aria-label="タイマーを開始">
+      開始
+    </button>
+    <button id="btn-pause" class="btn btn-secondary" disabled aria-label="タイマーを一時停止">
+      一時停止
+    </button>
+    <button id="btn-reset" class="btn btn-secondary" aria-label="タイマーをリセット">
+      リセット
+    </button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-label">完了セッション</span>
+      <span class="stat-value" id="sessions-count">0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">サイクル</span>
+      <span class="stat-value" id="cycle-count">0</span>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% endblock %}
